@@ -70,7 +70,7 @@ public class CommandSummaryTest {
         String output = outputStream.toString();
 
         assertTrue(output.contains("TOTAL LOG ENTRIES       : 5"));
-        assertTrue(output.contains("  TOTAL RECOGNISED ENTRIES       : 2"));
+        assertTrue(output.contains("TOTAL RECOGNISED ENTRIES: 2"));
         assertTrue(output.contains("MALFORMED ENTRIES       : 1"));
         assertTrue(output.contains("UNRECOGNISED ENTRIES    : 1"));
         assertTrue(output.contains("OTHER SSH ENTRIES       : 1"));
@@ -93,7 +93,7 @@ public class CommandSummaryTest {
         String output = outputStream.toString();
 
         assertTrue(output.contains("TOTAL LOG ENTRIES       : 0"));
-        assertTrue(output.contains("  TOTAL RECOGNISED ENTRIES       : 0"));
+        assertTrue(output.contains("TOTAL RECOGNISED ENTRIES: 0"));
         assertTrue(output.contains("MALFORMED ENTRIES       : 0"));
         assertTrue(output.contains("UNRECOGNISED ENTRIES    : 0"));
         assertTrue(output.contains("OTHER SSH ENTRIES       : 0"));

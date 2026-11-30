@@ -37,7 +37,7 @@ public class CommandConfigTest {
     @Test
     public void testHandleConfigWithViewConfig() {
         DetectionConfig detectionConfig = commandConfig.getDetectionConfig();
-        Scanner cliScanner = new Scanner("view config\n");
+        Scanner cliScanner = new Scanner("1\n");
         commandConfig.handleConfig(cliScanner);
         String output = outputStream.toString();
         assertTrue(output.contains("IP failure threshold: " + detectionConfig.getIpFailureThreshold()));
@@ -46,8 +46,16 @@ public class CommandConfigTest {
 
     // Unit test – Negative input validation coverage: verifies that an unrecognised configuration command is rejected.
     @Test
-    public void testHandleConfigWithInvalidCommand() {
+    public void testHandleConfigWithNonNumericCommand() {
         Scanner cliScanner = new Scanner("invalid command\n");
+        commandConfig.handleConfig(cliScanner);
+        assertTrue(outputStream.toString().contains("Choice must be a valid integer"));
+    }
+
+    // Unit test – Negative input validation coverage: verifies that an unrecognised configuration command is rejected.
+    @Test
+    public void testHandleConfigWithInvalidCommand() {
+        Scanner cliScanner = new Scanner("5\n");
         commandConfig.handleConfig(cliScanner);
         assertTrue(outputStream.toString().contains("Invalid operation"));
     }
