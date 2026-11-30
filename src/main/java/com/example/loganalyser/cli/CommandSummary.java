@@ -37,7 +37,7 @@ public class CommandSummary {
         System.out.println("============================================================");
         System.out.println();
         System.out.println("  TOTAL LOG ENTRIES       : " + (totalLogEntries + totalMalformedEntries + totalUnrecognisedEntries + totalOtherSSHEntries));
-        System.out.println("  TOTAL RECOGNISED ENTRIES       : " + totalLogEntries);
+        System.out.println("  TOTAL RECOGNISED ENTRIES: " + totalLogEntries);
         System.out.println("  MALFORMED ENTRIES       : " + totalMalformedEntries);
         System.out.println("  UNRECOGNISED ENTRIES    : " + totalUnrecognisedEntries);
         System.out.println("  OTHER SSH ENTRIES       : " + totalOtherSSHEntries);

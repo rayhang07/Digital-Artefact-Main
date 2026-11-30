@@ -16,26 +16,39 @@ public class CommandConfig {
         System.out.println("\n============================================================");
         System.out.println("                       CONFIG MENU");
         System.out.println("============================================================");
-        System.out.println("View config: see current failure thresholds\n"+ "Set IP failure threshold: set a new IP failure threshold\n" +"Set time failure threshold: set a new time failure threshold\n");
+        System.out.println("1.View config: see current failure thresholds\n"+ "2.Set IP failure threshold: set a new IP failure threshold\n" +"3.Set time failure threshold: set a new time failure threshold\n");
         
         // stores the users input as a string forces it to lowercase to prevent case sensitive issues and trims and leading spaces
         String choice = cliScanner.nextLine().toLowerCase().trim();
+        
+        // create a variable to store the users choice as a int
+        int option;
 
+         // use a try block to parse the user input into an integer, this ensures proper validation of data types
+        try {
+            option = Integer.parseInt(choice);
+        }
+
+        // if parsing fails, catch an exception and display message that the ip needs to be a valid int, this ensures the user cannot input non numerical values
+        catch (NumberFormatException e) {
+            System.out.println("\nChoice must be a valid integer");
+            return;
+        }  
         // a switch case is utilised to handle the users inputs as there is a defined set of options therefore each option can be mapped to a separate case with all other cases handled by the default block
-        switch (choice) {
+        switch (option) {
 
             // view config calls the view config method to display existing configuration
-            case "view config":
+            case 1:
                 viewConfig();
                 break;
 
             // set ip failure threshold calls the update ip method to handle updating ip config
-            case "set ip failure threshold":
+            case 2:
                 updateIpConfig(cliScanner);
                 break;
 
             // set time failure threshold calls the update time method to handle updating time config
-            case "set time failure threshold":
+            case 3:
                 updateTimeConfig(cliScanner);
                 break;
 
