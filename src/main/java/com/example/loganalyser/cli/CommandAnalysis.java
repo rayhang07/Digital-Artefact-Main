@@ -147,13 +147,13 @@ public class CommandAnalysis {
         // Display the outcomes of analysis including the recognised, malformed, non authentication entries and unrecognised entries
         System.out.println("Recognised entries: " + logEntries);
         System.out.println("Malformed entries: " + malformedEntries);
-        System.out.println("Other SSH entries: " + unrecognisedEntries);
-        System.out.println("Unrecognised entries: " + otherSshEntries);
+        System.out.println("Other SSH entries: " + otherSshEntries);
+        System.out.println("Unrecognised entries: " + unrecognisedEntries);
         System.out.println();
 
         // If alerts are empty display that there are no security alerts detected
         if (alerts.isEmpty()) {
-            System.out.println(GREEN + "[+] NO SECURITY ALERTS DETECTED" + RESET);
+            System.out.println(GREEN + "[+] NO SECURITY ALERT(S) DETECTED" + RESET);
         } 
 
         // If alerts are present display how many there are

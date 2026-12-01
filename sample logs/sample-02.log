@@ -1,0 +1,30 @@
+Dec 01 14:30:02 debian sshd[4101]: Accepted password for operator from 192.168.0.51 port 44001 ssh2
+Dec 01 14:33:15 debian sshd[4110]: Failed password for invalid user support from 203.0.113.91 port 44002 ssh2
+Dec 01 14:33:42 debian sshd[4111]: Failed password for invalid user support from 203.0.113.91 port 44003 ssh2
+Dec 01 14:34:09 debian sshd[4112]: Failed password for invalid user support from 203.0.113.91 port 44004 ssh2
+Dec 01 14:40:22 debian sshd[4120]: Accepted publickey for operator from 192.168.0.51 port 44005 ssh2
+Dec 01 14:46:51 debian sshd[4130]: Failed password for invalid user git from 198.51.100.91 port 44006 ssh2
+Dec 01 14:47:18 debian sshd[4131]: Failed password for invalid user git from 198.51.100.91 port 44007 ssh2
+Dec 01 14:47:45 debian sshd[4132]: Failed password for invalid user git from 198.51.100.91 port 44008 ssh2
+Dec 01 14:48:12 debian sshd[4133]: Failed password for invalid user git from 198.51.100.91 port 44009 ssh2
+Dec 01 14:55:30 debian sshd[4140]: Connection closed by authenticating user operator 192.168.0.51 port 44010 [preauth]
+Dec 01 15:02:14 debian sshd[4150]: Accepted password for operator from 192.168.0.51 port 44011 ssh2
+Dec 01 15:08:39 debian sshd[4160]: Failed password for deploy from 203.0.113.91 port 44012 ssh2
+Dec 01 15:09:06 debian sshd[4161]: Failed password for deploy from 203.0.113.91 port 44013 ssh2
+Dec 01 15:09:33 debian sshd[4162]: Failed password for deploy from 203.0.113.91 port 44014 ssh2
+Dec 01 15:10:00 debian sshd[4163]: Failed password for deploy from 203.0.113.91 port 44015 ssh2
+Dec 01 15:10:27 debian sshd[4164]: Accepted password for deploy from 203.0.113.91 port 44016 ssh2
+Dec 01 15:17:43 debian sshd[4170]: Failed password for root from 198.51.100.92 port 44017 ssh2
+Dec 01 15:18:10 debian sshd[4171]: Failed password for root from 198.51.100.92 port 44018 ssh2
+Dec 01 15:18:37 debian sshd[4172]: Failed password for root from 198.51.100.92 port 44019 ssh2
+Dec 01 15:25:06 debian sshd[4180]: Accepted publickey for operator from 192.168.0.51 port 44020 ssh2
+Dec 01 15:31:29 debian sshd[4190]: Received disconnect from 192.168.0.51 port 44021:11: disconnected by user
+Dec 01 15:38:54 debian sshd[4200]: Failed password for invalid user guest from 203.0.113.93 port 44022 ssh2
+Dec 01 15:39:21 debian sshd[4201]: Failed password for invalid user guest from 203.0.113.93 port 44023 ssh2
+Dec 01 15:39:48 debian sshd[4202]: Failed password for invalid user guest from 203.0.113.93 port 44024 ssh2
+Dec 01 15:46:12 debian systemd[1]: Started Daily apt download activities.
+Dec 01 15:52:37 debian sshd[4210]: Accepted password for operator from 192.168.0.51 port 44025 ssh2
+Dec 01 15:58:01 debian sshd[4220]: Failed password for invalid user ci from 192.0.2.93 port 44026 ssh2
+Dec 01 15:58:28 debian sshd[4221]: Failed password for invalid user ci from 192.0.2.93 port 44027 ssh2
+Dec 01 16:04:50 debian sshd[4230]: Accepted publickey for operator from 192.168.0.51 port 44028 ssh2
+Dec 01 16:11:16 debian sshd[4240]: Failed password for deploy from 203.0.113.91 port 44029 ssh2

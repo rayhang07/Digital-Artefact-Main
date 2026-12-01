@@ -8,7 +8,7 @@ import com.example.loganalyser.model.Alert;
 import com.example.loganalyser.reporting.CliAlertFormatter;
 
 
-// Class to store all alerts and display alerts that are linked to the current analysis. This has been segmented from detection for modularity and strong seperation of duties between components of the applicatoin
+// Class to store all alerts and display alerts that are linked to the current analysis. This has been justified to be segmented from detection for modularity and strong seperation of duties between components of the applicatoin
 public class CommandAlerts {
     // List to store all alerts
     private final List<Alert> alerts = new ArrayList<>();
