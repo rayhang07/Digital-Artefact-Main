@@ -38,7 +38,7 @@ You do not need to download the source code or install Maven to use the released
 
 ## Using provided log files
 
-If you do not have your own ssh log files at disposal you can find example log files in the [Sample Logs folder](./"sample logs"/) to test the applications capabilities
+If you do not have your own ssh log files at disposal you can find example log files in the [Sample Logs folder](./sample logs/) to test the applications capabilities
 
 This folder contains 5 example log files covering different scenarios including:
 
