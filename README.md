@@ -38,7 +38,7 @@ You do not need to download the source code or install Maven to use the released
 
 ## Using provided log files
 
-If you do not have your own ssh log files at disposal you can find example log files in the [Sample Logs folder](./sample logs/) to test the applications capabilities
+If you do not have your own ssh log files at disposal you can find example log files in the [Sample Logs](./sample%20logs/) to test the applications capabilities
 
 This folder contains 5 example log files covering different scenarios including:
 
@@ -48,7 +48,7 @@ This folder contains 5 example log files covering different scenarios including:
 
 To use a sample log file:
 
-1. Open the [Sample Logs folder](./"sample logs"/)
+1. Open the [Sample Logs](./sample%20logs/)
 2. Download the logs to your device
 3. Run the application and when prompted to provide the log file path for analysis provide the full path to the downloaded file
 4. Review the generated alerts and reports to see which detection rules are triggered by activity
