@@ -11,14 +11,14 @@ public class CommandHandler {
     // ANSI escape code to reset the colour back to default. It is justified to store as a constant over a variable because these values are fixed and do not change during the execution of the program. Using constants improves code readability and maintainability, as it clearly indicates that these values are intended to be constant and should not be modified. It is also needed to ensure that the user interface returns to the default colour displaying coloured text, preventing the entire console output from being affected by the colour formatting.
     private static final String RESET = "\u001B[0m";
 
-    // Create an instance of the CommandAnalysis class to handle the analysis of log files
+    // Create an instance of the all necessary class to handle the analysis of log files
     private final CommandAnalysis commandAnalysis; 
     private final CommandAlerts commandAlerts;
     private final CommandReport commandReport;
     private final CommandConfig commandConfig;
     private final CommandSummary commandSummary;
     
-    // Constructor for the CommandHandler class, to initialise the CommandAnalysis object. 
+    // Constructor for the CommandHandler class, to initialise the necessary objects from classes. 
     public CommandHandler() {
 
         this.commandAlerts = new CommandAlerts();

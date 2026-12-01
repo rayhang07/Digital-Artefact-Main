@@ -102,7 +102,7 @@ public class CommandAnalysisTest {
         assertTrue(output.contains("Error: The specified log file does not exist."));
     }
 
-    // Unit test – File accessibility and error-handling coverage: verifies that an unreadable log file is rejected on Linux with an appropriate error message.
+    // Unit test – File accessibility and error-handling coverage: verifies that an unreadable log file is rejected on Linux with an appropriate error message. (it has been enabled on linux as the set posix method does not work natively on windows however the test runners for the CI pipeline are linux based so this ensures that they do not fail due to file permission issues)
     @Test
     @EnabledOnOs(OS.LINUX)
     public void testHandleAnalysisWithUnreadableFile() throws IOException {

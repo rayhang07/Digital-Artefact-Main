@@ -36,6 +36,26 @@ The release contains the executable JAR file required to run the application.
 
 You do not need to download the source code or install Maven to use the released application.
 
+## Using provided log files
+
+If you do not have your own ssh log files at disposal you can find example log files in the [Sample Logs folder](./"sample logs"/) to test the applications capabilities
+
+This folder contains 5 example log files covering different scenarios including:
+
+- Repeated failed attempts from an individual IP
+- Failed login attempts followed by a successful authentication by one individual IP 
+- Mixed sample logs including unrelated system logs
+
+To use a sample log file:
+
+1. Open the [Sample Logs folder](./"sample logs"/)
+2. Download the logs to your device
+3. Run the application and when prompted to provide the log file path for analysis provide the full path to the downloaded file
+4. Review the generated alerts and reports to see which detection rules are triggered by activity
+5. Change configs to see how this affects alerts
+
+Note: All provided logs are just examples created for testing purposes. They do not contain real user credentials or represent actual security incidents.
+
 ## Running the Application
 
 ### Windows

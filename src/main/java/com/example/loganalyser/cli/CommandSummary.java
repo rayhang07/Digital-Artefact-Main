@@ -4,7 +4,7 @@ import com.example.loganalyser.model.ParseResult;
 // This class is used to provide and keep track of cumulative statistics from the current sessions analysis 
 public class CommandSummary {
 
-    // initialise the cumulative totals and command alerts =
+    // initialise the cumulative totals and command alerts 
     private int totalLogEntries = 0;
     private int totalMalformedEntries = 0;
     private int totalUnrecognisedEntries = 0;

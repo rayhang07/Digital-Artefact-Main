@@ -1,0 +1,30 @@
+Dec 01 16:30:10 debian sshd[5101]: Accepted password for analyst from 192.168.0.61 port 45001 ssh2
+Dec 01 16:34:23 debian sshd[5110]: Failed password for invalid user service from 203.0.113.101 port 45002 ssh2
+Dec 01 16:34:51 debian sshd[5111]: Failed password for invalid user service from 203.0.113.101 port 45003 ssh2
+Dec 01 16:35:19 debian sshd[5112]: Failed password for invalid user service from 203.0.113.101 port 45004 ssh2
+Dec 01 16:41:37 debian sshd[5120]: Accepted publickey for analyst from 192.168.0.61 port 45005 ssh2
+Dec 01 16:48:02 debian sshd[5130]: Failed password for root from 198.51.100.101 port 45006 ssh2
+Dec 01 16:48:30 debian sshd[5131]: Failed password for root from 198.51.100.101 port 45007 ssh2
+Dec 01 16:48:58 debian sshd[5132]: Failed password for root from 198.51.100.101 port 45008 ssh2
+Dec 01 16:55:44 debian sshd[5140]: Accepted password for analyst from 192.168.0.61 port 45009 ssh2
+Dec 01 17:02:16 debian sshd[5150]: Failed password for invalid user backup from 192.0.2.101 port 45010 ssh2
+Dec 01 17:02:44 debian sshd[5151]: Failed password for invalid user backup from 192.0.2.101 port 45011 ssh2
+Dec 01 17:03:12 debian sshd[5152]: Failed password for invalid user backup from 192.0.2.101 port 45012 ssh2
+Dec 01 17:03:40 debian sshd[5153]: Failed password for invalid user backup from 192.0.2.101 port 45013 ssh2
+Dec 01 17:10:05 debian sshd[5160]: Connection closed by authenticating user analyst 192.168.0.61 port 45014 [preauth]
+Dec 01 17:17:31 debian sshd[5170]: Accepted password for service from 203.0.113.101 port 45015 ssh2
+Dec 01 17:24:58 debian sshd[5180]: Failed password for invalid user guest from 203.0.113.102 port 45016 ssh2
+Dec 01 17:25:26 debian sshd[5181]: Failed password for invalid user guest from 203.0.113.102 port 45017 ssh2
+Dec 01 17:25:54 debian sshd[5182]: Failed password for invalid user guest from 203.0.113.102 port 45018 ssh2
+Dec 01 17:32:20 debian sshd[5190]: Accepted publickey for analyst from 192.168.0.61 port 45019 ssh2
+Dec 01 17:39:47 debian sshd[5200]: Failed password for postgres from 198.51.100.102 port 45020 ssh2
+Dec 01 17:40:15 debian sshd[5201]: Failed password for postgres from 198.51.100.102 port 45021 ssh2
+Dec 01 17:40:43 debian sshd[5202]: Failed password for postgres from 198.51.100.102 port 45022 ssh2
+Dec 01 17:47:09 debian sshd[5210]: Accepted password for analyst from 192.168.0.61 port 45023 ssh2
+Dec 01 17:54:36 debian sshd[5220]: Failed password for invalid user monitor from 192.0.2.102 port 45024 ssh2
+Dec 01 17:55:04 debian sshd[5221]: Failed password for invalid user monitor from 192.0.2.102 port 45025 ssh2
+Dec 01 18:08:57 debian sshd[5240]: Failed password for invalid user guest from 203.0.113.103 port 45027 ssh2
+Dec 01 18:09:25 debian sshd[5241]: Failed password for invalid user guest from 203.0.113.103 port 45028 ssh2
+Dec 01 18:16:51 debian sshd[5250]: Accepted publickey for analyst from 192.168.0.61 port 45029 ssh2
+Dec 01 18:24:18 debian CRON[5260]: (root) CMD (run-parts --report /etc/cron.hourly)
+Dec 01 18:01:30 debian sshd[5230]: Received disconnect from 192.168.0.61 port 45026:11: disconnected by user
