@@ -1,6 +1,5 @@
 package com.example.loganalyser.reporting;
 
-
 // import necessary packages for reporting
 import java.awt.Color;
 import java.io.FileOutputStream;
@@ -19,57 +18,52 @@ import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
 
-
-// Class to format alerts into a pdf correctly
+// Class to format alerts into a pdf correctly, this is justified as it allows for the report generation to be separated from the formatting to ensure the proper separation of duties and logic 
 public class PdfAlertFormatter {
-    
 
     // Method to format the pdf taking the list of alerts, and the the path to the directory. Throws an IOException which is caught during generation for proper error handling
     public void formatPdf(List<Alert> alerts, Path pathToDirectory) throws IOException {
 
+        // Creates the base file name including the current date as well as the .pdf extension, ensuring the report is created and stored as a pdf
         String fileName = "SecurityReport-" + LocalDate.now() + ".pdf";
 
         // Checks that if the provided list of alerts is empty and will therefore throw an error to the user. This ensures that a user cannot generate a blank report and can only generate reports from security alerts
-        if (alerts == null || alerts.isEmpty() ) {
-            throw new IllegalStateException(pathToDirectory +"\\"+ fileName +" (Cannot generate a report because no alerts were detected)");
-        } 
+        if (alerts == null || alerts.isEmpty()) {
+            throw new IllegalStateException(pathToDirectory + "\\" + fileName + " (Cannot generate a report because no alerts were detected)");
+        }
 
         // Instantiate a new document object 
         Document document = new Document();
 
-        // Declare the initial base report name  
-        
-
-        // A counter to is used to ensure we do not create files that have the exact same name as this causes them to become overriden
+        // A counter to is used to a variable number to ensure we do not create files that have the exact same name if created on the same day as this causes them to become overriden, this is justified as this would lead to data loss which is unacceptable
         int counter = 0;
 
         // Declare the path to the report file and the outputstream
         FileOutputStream outputStream;
         Path reportFilePath = pathToDirectory.resolve(fileName);
 
-        // Run while the current file path exists 
+        // Run while the current file path exists, a while loop over a for loop because it must loop based upon a condition which is unknown when is met or not met
         while (Files.exists(reportFilePath)) {
 
-        // increment the counter to append to the file name
-        counter ++;
+            // increment the counter to append to the file name, this ensures a new number is added to the file to prevent 2 files having the same name
+            counter++;
 
-        // Update the filename to include the counter so a new file can be created instead of overriding current data 
-        fileName = "SecurityReport-" + LocalDate.now() + "-(" + counter + ").pdf"; 
+            // Update the filename to include the counter so a new file can be created instead of overriding current data 
+            fileName = "SecurityReport-" + LocalDate.now() + "-(" + counter + ").pdf";
 
-        // Combines path to the directory with the filename and stores it in a new path object
-        reportFilePath = pathToDirectory.resolve(fileName);
+            // Combines path to the directory with the filename and stores it in a new path object
+            reportFilePath = pathToDirectory.resolve(fileName);
 
         }
 
         // Instantiate a new FileOutputstream object so that java can write data to file. Also convert the path to the report into a file object
-        outputStream = new FileOutputStream(reportFilePath.toFile()); 
+        outputStream = new FileOutputStream(reportFilePath.toFile());
 
         // Creates and returns a PdfWriter taking the document and the outputStream as args 
         PdfWriter.getInstance(document, outputStream);
 
         // Open the document to be written to
         document.open();
-
 
         // Create and set fonts for different 
         Font bannerFont = new Font(Font.HELVETICA, 18, Font.BOLD, Color.WHITE);
@@ -88,9 +82,9 @@ public class PdfAlertFormatter {
 
         // add the title to the document
         document.add(title);
-               
-            // Loop through each alert inside of the list of alerts
-            for (Alert alert: alerts) {
+
+        // Loop through each alert inside of the list of alerts, for loop is used over a while because alerts list is finite and it is count controlled
+        for (Alert alert : alerts) {
 
             // Create a banner for security alert using a table
             PdfPTable alertBanner = new PdfPTable(1);
@@ -131,9 +125,7 @@ public class PdfAlertFormatter {
             // add the banner to the document
             document.add(alertBanner);
 
-
             // Rule information
-
             // create a paragraph for the rule using the heading font
             Paragraph ruleHeading = new Paragraph("Rule Information", headingFont);
 
@@ -178,11 +170,10 @@ public class PdfAlertFormatter {
             document.add(new Paragraph("Time: " + alert.getTime(), bodyFont));
             document.add(new Paragraph(alert.getEventDetails(), bodyFont));
 
-
         }
 
         // close the document, this ensures safe document handling meaning the document is cleanly closed and cannot be altered any more. This ensures that the user cannot alter fields in the pdf directly.
         document.close();
-       
+
     }
 }

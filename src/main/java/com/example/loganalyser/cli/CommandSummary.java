@@ -1,10 +1,11 @@
 package com.example.loganalyser.cli;
+
 import com.example.loganalyser.model.ParseResult;
 
-// This class is used to provide and keep track of cumulative statistics from the current sessions analysis 
+// This class is used to provide and keep track of cumulative statistics from the current sessions analysis, it is justified to be a separate class so its logic can be tested and handled independently.
 public class CommandSummary {
 
-    // initialise the cumulative totals and command alerts 
+    // initialise the cumulative totals and command alerts, these totals remain private so they can never be accessed directly and only updated through the necesary method
     private int totalLogEntries = 0;
     private int totalMalformedEntries = 0;
     private int totalUnrecognisedEntries = 0;
@@ -12,23 +13,24 @@ public class CommandSummary {
     private final CommandAlerts commandAlerts;
 
     // constructor to initialise commandalerts to be able to access the current alerts stored
-    public CommandSummary (CommandAlerts commandAlerts) {
+    public CommandSummary(CommandAlerts commandAlerts) {
         this.commandAlerts = commandAlerts;
     }
 
     // method to handle the summary command displaying analytics
     public void handleSummary() {
+
+        // calls upon the display method which has been implemented separately to ensure displaying logic is separate from the complete handling of the command
         displaySummary();
     }
 
-    // method to update summary by adding every parsed result lists length to the total which is called after every analysis
+    // method to update summary by adding every parsed result lists length to the total which is called after every analysis, this ensures that after every analysis the cumulative statistics can be updated but the individual statistics for the specific analysis are handled correctly too.
     public void updateSummary(ParseResult parseResult) {
         totalLogEntries += parseResult.getLogEntries().size();
         totalMalformedEntries += parseResult.getMalformedEntries().size();
         totalUnrecognisedEntries += parseResult.getUnrecognisedEntries().size();
         totalOtherSSHEntries += parseResult.getOtherSSHEntries().size();
     }
-
 
     // method to present the analytics in a clean and aesthetic way for the user
     private void displaySummary() {
@@ -46,4 +48,4 @@ public class CommandSummary {
         System.out.println("============================================================");
     }
 
-}     
+}

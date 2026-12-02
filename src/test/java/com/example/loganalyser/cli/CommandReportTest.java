@@ -29,6 +29,7 @@ public class CommandReportTest {
     private ByteArrayOutputStream outputStream;
     private Alert alert;
 
+    // Provide setup for each test, this is justified as it ensures that each test is provided with necessary objects, and dependencies in a single method, avoiding duplication in each test
     @BeforeEach
     public void setUp() {
 
@@ -42,6 +43,7 @@ public class CommandReportTest {
 
     }
 
+    // Restore test environment after each test restoring original output, this is required to ensure that the outputs of tests do not interfere with others, ensuring tests remain clean and isolated
     @AfterEach
     public void tearDown() {
         System.setOut(originalOut);

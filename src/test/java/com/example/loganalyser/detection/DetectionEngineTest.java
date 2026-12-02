@@ -24,6 +24,7 @@ public class DetectionEngineTest {
     private DetectionConfig detectionConfig;
     private final String eventDetails = ("Authentication method: password\n" + "Source port: 22\n" + "SSH protocol: ssh2");
 
+    // Provide setup for each test, this is justified as it ensures that each test is provided with necessary objects, and dependencies in a single method, avoiding duplication in each test
     @BeforeEach
     public void setUp() {
         detectionConfig = new DetectionConfig(5, 5);

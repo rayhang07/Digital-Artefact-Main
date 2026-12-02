@@ -27,6 +27,7 @@ public class CommandSummaryTest {
     private PrintStream originalOutput;
     private final String eventDetails = ("Authentication method: password\n" + "Source port: 22\n" + "SSH protocol: ssh2");
 
+    // Provide setup for each test, this is justified as it ensures that each test is provided with necessary objects, and dependencies in a single method, avoiding duplication in each test
     @BeforeEach
     public void setUp() {
         commandAlerts = new CommandAlerts();
@@ -37,6 +38,7 @@ public class CommandSummaryTest {
         System.setOut(new PrintStream(outputStream));
     }
 
+    // Restore test environment after each test restoring original output, this is required to ensure that the outputs of tests do not interfere with others, ensuring tests remain clean and isolated
     @AfterEach
     public void tearDown() {
         System.setOut(originalOutput);

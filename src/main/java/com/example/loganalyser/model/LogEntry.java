@@ -18,8 +18,9 @@ public class LogEntry {
     // Constructor to create a new LogEntry object with the specified event type, source IP, username, timestamp, and event details. This is justified as it allows for the creation of log entry objects with all the necessary information, which is needed to accurately log events in the system. An empty constructor could not be justified as it would allow for the creation of log entry objects without any information leading to invalid log entries being created.
     public LogEntry(EventType eventType, String sourceIp, String username, MonthDay date, LocalTime time, String eventDetails) {
 
+        // This validation is justified as it ensures objects cannot be instantiated unless all fields are populated correctly which prevents errors in processing data in other operations that use LogEntry objects, the use of exceptions ensure that these errors can be caught during instantiation to gracefully handle errors
         // Validate the input parameters to ensure that they are not null or blank, and throw an IllegalArgumentException if they are. 
-         if (date == null || time == null) {
+        if (date == null || time == null) {
             throw new IllegalArgumentException("Date and time cannot be null");
         }
 
@@ -40,7 +41,7 @@ public class LogEntry {
         this.date = date;
         this.time = time;
         this.eventDetails = eventDetails;
-        
+
     }
 
     // Getter methods to retrieve event type
