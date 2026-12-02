@@ -225,259 +225,175 @@ ParseResult o-- LogEntry
 CliAlertFormatter ..> Alert
 PdfAlertFormatter ..> Alert
 ```
-Test classes
-The test classes are shown separately so the application architecture remains clear. These are test dependencies, not production components.
-```mermaid
-classDiagram
-direction TB
-
-class CommandAlertsTest {
-  -CommandAlerts commandAlerts
-  -Alert alert
-  -Alert secondAlert
-  -Alert duplicateAlert
-  -ByteArrayOutputStream outputStream
-  -PrintStream originalOut
-  +setUp() void
-  +tearDown() void
-  +addNewAlert() void
-  +addDuplicateAlert() void
-  +displayAlerts() void
-  +displayEmptyAlerts() void
-  +handleAlerts() void
-  +handleEmptyAlerts() void
-}
-
-class CommandAnalysisTest {
-  -ByteArrayOutputStream outputStream
-  -CommandAnalysis commandAnalysis
-  -Scanner scanner
-  -CommandAlerts commandAlerts
-  -PrintStream originalOut
-  -CommandConfig commandConfig
-  -CommandSummary commandSummary
-  +setUp() void
-  +tearDown() void
-  +testHandleAnalysisWithMismatchedQuotes() void
-  +testHandleAnalysisWithValidPath() void
-  +testHandleAnalysisWithQuotes() void
-  +testHandleAnalysisWithNonRegularFile() void
-  +testHandleAnalysisWithNonExistentFile() void
-  +testHandleAnalysisWithUnreadableFile() void
-}
-
-class CommandConfigTest {
-  -CommandConfig commandConfig
-  -ByteArrayOutputStream outputStream
-  -PrintStream originalOut
-  +setUp() void
-  +tearDown() void
-  +testHandleConfigWithViewConfig() void
-  +testHandleConfigWithInvalidCommand() void
-  +testUpdateIpConfigWithValidInput() void
-  +testUpdateTimeConfigWithValidInput() void
-  +testUpdateIpConfigWithEmptyInput() void
-  +testUpdateTimeConfigWithEmptyInput() void
-  +testUpdateIpConfigWithNonNumericInput() void
-  +testUpdateTimeConfigWithNonNumericInput() void
-  +testUpdateIpConfigWithZeroInput() void
-  +testUpdateTimeConfigWithZeroInput() void
-  +testUpdateIpConfigWithNegativeInput() void
-  +testUpdateTimeConfigWithNegativeInput() void
-}
-
-class CommandHandlerTest {
-  -ByteArrayOutputStream outputStream
-  -CommandHandler commandHandler
-  -PrintStream originalOut
-  -InputStream originalIn
-  +setUp() void
-  +tearDown() void
-  +testHelpCommand() void
-  +testExitCommand() void
-  +testVersionCommand() void
-  +testInvalidCommand() void
-  +testAnalyseCommand() void
-  +testAlertsCommandWhenAlertsExist() void
-  +testAlertsCommandWhenNoAlertsExist() void
-  +testReportCommand() void
-  +testConfigCommand() void
-  +testSummaryCommand() void
-  +testValidCapitalLettersCommand() void
-  +testInvalidCapitalLettersCommand() void
-}
-
-class CommandReportTest {
-  -CommandAlerts commandAlerts
-  -CommandReport commandReport
-  -PrintStream originalOut
-  -ByteArrayOutputStream outputStream
-  -Alert alert
-  ~Path testDirectoryPath
-  +setUp() void
-  +tearDown() void
-  +testHandleReportWithValidPath() void
-  +testHandleReportWithQuotes() void
-  +testHandleReportWithPathContainingSpaces() void
-  +testHandleReportWithMismatchedQuotes() void
-  +testHandleReportWithEmptyPath() void
-  +testHandleReportWithNonexistentDirectory() void
-  +testHandleReportWithNoAlerts() void
-}
-
-class CommandSummaryTest {
-  -CommandAlerts commandAlerts
-  -CommandSummary commandSummary
-  -ParseResult parseResult
-  -ByteArrayOutputStream outputStream
-  -PrintStream originalOutput
-  -String eventDetails
-  +setUp() void
-  +tearDown() void
-  +testUpdateSummaryWithEntries() void
-  +testUpdateSummaryWithEmptyParseResult() void
-  +testHandleSummaryDisplaysSummary() void
-}
-
-class DetectionEngineTest {
-  -DetectionEngine detectionEngine
-  -DetectionConfig detectionConfig
-  -String eventDetails
-  +setUp() void
-  +testDetectionEngineInitialisesWithDefaultRules() void
-  +testDetectWithEmptyLogEntries() void
-  +testDetectWithNoMatchingRules() void
-  +testDetectWithRepeatedFailureRule() void
-  +testDetectWithSuccessAfterRepeatedFailureRule() void
-  +testDetectWithBothRules() void
-  +testDetectWithCustomConfig() void
-}
-
-class RepeatedFailureRuleTest {
-  -DetectionConfig detectionConfig
-  -RepeatedFailureRule repeatedFailureRule
-  -String eventDetails
-  +setUp() void
-  +testDetectRepeatedFailedLoginsAtThreshold() void
-  +testDetectRepeatedFailedLoginsBelowThreshold() void
-  +testDetectRepeatedFailedLoginsAboveThreshold() void
-  +testDetectRepeatedFailedLoginsOutsideTimeWindow() void
-  +testDetectRepeatedFailedLoginsFromDifferentIps() void
-  +testDetectRepeatedFailedLoginsWithDifferentUsernames() void
-  +testDetectRepeatedFailedLoginsWithSuccessfulLogin() void
-  +testDetectRepeatedFailedLoginsAcrossMidnight() void
-  +testDetectRepeatedFailedLoginsAcrossNewYear() void
-  +testDetectRepeatedFailedLoginsAtExactTimeWindowBoundary() void
-  +testDetectWithEmptyLogEntries() void
-}
-
-class SuccessAfterRepeatedFailureRuleTest {
-  -DetectionConfig detectionConfig
-  -SuccessAfterRepeatedFailureRule successAfterRepeatedFailureRule
-  -String eventDetails
-  +setUp() void
-  +testDetectSuccessfulLoginAtFailureThreshold() void
-  +testDetectSuccessfulLoginBelowFailureThreshold() void
-  +testDetectSuccessfulLoginAboveFailureThreshold() void
-  +testDetectSuccessfulLoginOutsideTimeWindow() void
-  +testDetectSuccessfulLoginFromDifferentIps() void
-  +testDetectSuccessfulLoginResetsFailureCounter() void
-  +testDetectMultipleSuccessfulLoginsAfterFailures() void
-  +testDetectSuccessfulLoginAcrossMidnight() void
-  +testDetectSuccessfulLoginAcrossNewYear() void
-  +testDetectSuccessfulLoginAtExactTimeWindowBoundary() void
-  +testDetectWithEmptyLogEntries() void
-}
-
-class LogParserTest {
-  -LogParser logParser
-  -ParseResult parseResult
-  +setUp() void
-  +tearDown() void
-  +testParseLogFileWithValidSshLogEntry() void
-  +testParseLogFileWithEmptyLogFile() void
-  +testParseLogFileWithMalformedLogFile() void
-  +testParseLogFileWithUnrecognisedLogFile() void
-  +testParseLogFileWithOtherSSHLogFile() void
-  +testParseLogFileWithMixedLogFile() void
-  +testParseLogFileWithValidIpv4Address() void
-  +testParseLogFileWithLowerBoundaryIpv4Address() void
-  +testParseLogFileWithUpperBoundaryIpv4Address() void
-  +testParseLogFileWithTooFewOctetsIpv4Address() void
-  +testParseLogFileWithTooManyOctetsIpv4Address() void
-  +testParseLogFileWithNonNumericIpv4Address() void
-  +testParseLogFileWithOctetAbove255Ipv4Address() void
-  +testParseLogFileWithNegativeOctectIpv4Address() void
-  +testParseLogFileWithEmptyOctectIpv4Address() void
-  +testParseLogFileWithMissingIpv4Address() void
-  +testParseLogFileWithValidDate() void
-  +testParseLogFileWithLeapYearDate() void
-  +testParseLogFileWithInvalidDate() void
-  +testParseLogFileWithMissingDate() void
-  +testParseLogFileWithValidTime() void
-  +testParseLogFileWithMidnightTime() void
-  +testParseLogFileWithEndOfDayTime() void
-  +testParseLogFileWithHourAbove23() void
-  +testParseLogFileWithMinuteAbove59() void
-  +testParseLogFileWithSecondAbove59() void
-  +testParseLogFileWithMissingTime() void
-  +testParseLogFileWithValidUsername() void
-  +testParseLogFileWithAlphanumericUsername() void
-  +testParseLogFileWithRootUsername() void
-  +testParseLogFileWithMissingUsername() void
-  +testParseLogFileWithEmptyUsername() void
-  +testParseLogFileWithValidPasswordAuthenticationMethod() void
-  +testParseLogFileWithValidPublicKeyAuthenticationMethod() void
-  +testParseLogFileWithValidKeyboardInteractiveAuthenticationMethod() void
-  +testParseLogFileWithMissingAuthenticationMethod() void
-  +testParseLogFileWithMissingForKeyword() void
-  +testParseLogFileWithMissingAuthenticationResult() void
-  +testParseLogFileWithBlankAuthenticationMethod() void
-  +testParseLogFileWithValidSourcePort() void
-  +testParseLogFileWithLowerBoundSourcePort() void
-  +testParseLogFileWithUpperBoundSourcePort() void
-  +testParseLogFileWithNegativeSourcePort() void
-  +testParseLogFileWithSourcePortAboveMaximum() void
-  +testParseLogFileWithNonNumericSourcePort() void
-  +testParseLogFileWithAlphanumericSourcePort() void
-  +testParseLogFileWithDecimalSourcePort() void
-  +testParseLogFileWithMissingSourcePort() void
-  +testParseLogFileWithEmptySourcePort() void
-  +testParseLogFileWithSsh2Protocol() void
-  +testParseLogFileWithSsh1Protocol() void
-  +testParseLogFileWithSsh3Protocol() void
-  +testParseLogFileWithUnrecognisedSshProtocol() void
-  +testParseLogFileWithMissingSshProtocol() void
-  +testParseLogFileWithEmptySshProtocol() void
-  +testParseLogFileWithSuccessfulLoginEvent() void
-  +testParseLogFileWithFailedLoginEvent() void
-  +testParseLogFileWithUnrecognisedEventType() void
-}
-
-CommandAlertsTest ..> CommandAlerts
-CommandAlertsTest ..> Alert
-CommandAnalysisTest ..> CommandAnalysis
-CommandAnalysisTest ..> CommandAlerts
-CommandAnalysisTest ..> CommandConfig
-CommandAnalysisTest ..> CommandSummary
-CommandConfigTest ..> CommandConfig
-CommandHandlerTest ..> CommandHandler
-CommandReportTest ..> CommandAlerts
-CommandReportTest ..> CommandReport
-CommandReportTest ..> Alert
-CommandSummaryTest ..> CommandAlerts
-CommandSummaryTest ..> CommandSummary
-CommandSummaryTest ..> ParseResult
-DetectionEngineTest ..> DetectionEngine
-DetectionEngineTest ..> DetectionConfig
-RepeatedFailureRuleTest ..> DetectionConfig
-RepeatedFailureRuleTest ..> RepeatedFailureRule
-SuccessAfterRepeatedFailureRuleTest ..> DetectionConfig
-SuccessAfterRepeatedFailureRuleTest ..> SuccessAfterRepeatedFailureRule
-LogParserTest ..> LogParser
-LogParserTest ..> ParseResult
-```
 Notes
 `+` means public, `-` means private, `#` means protected and `~` means package-private.
-Inheritance is shown with a generalisation arrow; associations, dependencies, aggregation and composition use their corresponding UML relationship arrows.
-The diagram reflects the UML Generator output supplied for this conversion. Review it against the current source code before treating it as the definitive design.
+Inheritance is shown with a generalisation arrow; associations, dependencies, aggregation and composition use their relationship arrows.
+
+# Architecture and Design Rationale
+
+## 1. Architectural Overview
+
+The application follows a modular, object-oriented architecture in which responsibilities are divided between distinct classes and packages. Rather than placing parsing, detection, command handling and report generation into a single class, each component is responsible for a specific part of the application's functionality.
+
+This separation was chosen to reduce coupling, improve maintainability and make individual components easier to test and extend. For example, changes to the way log entries are parsed should not require changes to the detection algorithms, because the detection engine operates on structured `LogEntry` objects rather than raw log strings.
+
+The architecture can be understood through four main stages:
+
+1. **Application entry and command handling:** The application starts through `Main`, which delegates command processing to `CommandHandler`. The command handler directs the user's input to the appropriate command class.
+2. **Log parsing:** The relevant command uses `LogParser` to process log files. Parsed information is represented using `LogEntry` objects, while `ParseResult` provides a structured way to return the results of parsing, including valid entries and parsing errors.
+3. **Detection and alert generation:** The structured log entries are passed to `DetectionEngine`, which executes the available detection rules. Each rule evaluates the entries for a particular security-related behaviour and generates `Alert` objects when its conditions are met.
+4. **Output and reporting:** The resulting alerts are presented through the appropriate reporting component. Separate formatters support terminal output and PDF generation, allowing the same alert data to be represented in different formats.
+
+This flow ensures that data is progressively transformed from raw input into structured records, then analysed and finally presented to the user.
+
+## 2. Application Flow and Architectural Reasoning
+
+The direction of the application's flow was designed to reflect the logical stages of log analysis. Each stage receives information from the preceding stage and passes an appropriate result to the next component.
+
+### Application entry and command handling
+
+`Main` acts as the application's entry point. Its responsibility is to initiate the application rather than contain the logic for every available command. This keeps the entry point small and prevents it from becoming responsible for unrelated application functionality.
+
+`CommandHandler` acts as the central point for interpreting and dispatching user commands. Individual command classes handle the operations themselves, such as analysis, configuration, alert viewing, report generation and summary output.
+
+This approach avoids placing all command implementations into one large class. Separating commands means that functionality can be modified or extended independently, reducing the risk that changes to one operation will affect others.
+
+For example, adding another reporting option should primarily involve introducing or extending the relevant command and reporting functionality, rather than substantially changing the application's entry point.
+
+### Parsing and data transformation
+
+The parsing stage is deliberately separated from detection. Raw log files contain textual information, whereas detection rules need consistent, structured data to evaluate.
+
+`LogParser` is responsible for interpreting the input and extracting relevant information. Once parsed, the information is represented by `LogEntry` objects. This creates a consistent representation of log events that can be used throughout the rest of the application.
+
+`ParseResult` provides a structured result from the parsing operation. Keeping valid entries and parsing problems separate allows the application to retain successfully parsed information without silently discarding information about malformed or unrecognised input.
+
+This is preferable to combining parsing and detection into one operation. Doing so would make the detection logic dependent on the structure of raw log strings, making it harder to maintain and potentially requiring changes to detection rules whenever the input format changes.
+
+### Detection and alert generation
+
+`DetectionEngine` coordinates the execution of the available detection rules. It is not responsible for implementing every detection algorithm itself. Instead, it works with the common `DetectionRule` interface, allowing individual rule classes to provide their own detection behaviour.
+
+The concrete rules, including `RepeatedFailureRule` and `SuccessfulLoginAfterRepeatedFailureRule`, implement this shared contract.
+
+This means the engine can work with different detection rules through the same interface without needing to know the internal implementation of each rule. It can therefore coordinate multiple detection algorithms while keeping their individual logic separate.
+
+When a rule identifies behaviour that meets its detection criteria, it produces an `Alert` containing structured information about the event. This allows the result of detection to be stored and processed independently of how it will eventually be displayed.
+
+### Reporting and output
+
+The reporting stage is separated from detection because identifying a security event and presenting that event are two different responsibilities.
+
+The `Alert` class represents the information associated with a detection. It does not need to know whether that information will be displayed in the terminal or written into a PDF document.
+
+Instead, separate formatting classes handle the presentation. `CliAlertFormatter` formats alerts for terminal output, while `PdfAlertFormatter` handles their representation in PDF reports.
+
+This means the same alert information can be reused across different output formats without duplicating the detection logic or changing the underlying alert model.
+
+It also makes future output formats easier to introduce. For example, a JSON formatter could potentially be added without requiring changes to the detection rules.
+
+## 3. Object-Oriented Design Choices
+
+The application uses several object-oriented principles to organise responsibilities, reduce dependencies and support future development.
+
+### Encapsulation
+
+Encapsulation is used to keep data and the operations associated with that data within appropriate classes. For example, `LogEntry` represents the information associated with an individual log event, while `Alert` represents the information associated with a detected security event.
+
+This prevents the application from relying on loosely organised collections of unrelated values being passed between components. Instead, related information is grouped into meaningful objects.
+
+Encapsulation also helps control how internal state is accessed and modified. Where appropriate, fields should be kept private and exposed through methods, reducing the possibility of other classes changing an object's internal state unexpectedly.
+
+### Abstraction
+
+The `DetectionRule` interface provides an abstraction for detection behaviour. It defines the common functionality expected from a detection rule without specifying how each rule must implement its algorithm.
+
+This separates the concept of a detection rule from the implementation of any particular detection method.
+
+For example, the engine can execute a repeated-failure rule and a successful-login-after-repeated-failure rule without containing the individual algorithms for either one.
+
+This is useful because the engine depends on the abstraction rather than the implementation details of specific rules.
+
+### Polymorphism
+
+Polymorphism is demonstrated through the use of the `DetectionRule` interface.
+
+Different concrete rule classes implement the same interface but provide different behaviour. The detection engine can therefore interact with each rule through the common interface, while Java executes the implementation belonging to the actual rule object.
+
+This avoids the need for the engine to contain extensive conditional logic to identify and execute each individual rule type.
+
+It also improves extensibility: an additional detection rule can implement the interface and be incorporated into the engine without requiring the engine to understand its internal algorithm.
+
+### Inheritance and interface implementation
+
+The application primarily uses interface implementation to establish common behaviour between detection rules, rather than relying on a large class inheritance hierarchy.
+
+This is appropriate because the detection rules share a common purpose and contract, but their internal algorithms may be substantially different.
+
+Using an interface avoids forcing different detection algorithms into an inheritance structure where they might have little shared implementation. It also allows the engine to depend on a common abstraction while each rule remains independently implemented.
+
+### Composition and dependency management
+
+The application uses object references and constructor parameters to allow components to work together without directly creating every dependency internally.
+
+For example, command classes can receive the objects they need through their constructors. This allows dependencies to be supplied when the application is assembled, rather than making each class responsible for constructing and managing all the objects it uses.
+
+The shared alert collection is particularly important. The alert-viewing and report-generation functionality must operate on the same alert data. Passing the same `CommandAlerts` instance to the relevant components ensures that alerts generated during analysis are available to subsequent operations.
+
+If the report command created a separate `CommandAlerts` instance, it would operate on a different collection and could produce an empty report despite alerts having already been detected.
+
+This demonstrates why dependency management is important: components must share the appropriate application state without unnecessarily duplicating it.
+
+## 4. Key Class Design Decisions and Justifications
+
+| Class / Component | Design decision | Architectural reasoning and justification |
+|---|---|---|
+| `Main` | Separate application entry point from command processing. | Keeps the entry point focused on starting the application rather than containing the implementation of every operation. This reduces responsibility and makes the application easier to navigate and maintain. |
+| `CommandHandler` | Centralise command interpretation and dispatch. | Provides a consistent location for directing user input to the appropriate command. Without this separation, command interpretation and execution would become mixed together, increasing complexity as more commands are introduced. |
+| Individual command classes | Give each command its own class. | Each command represents a distinct application operation. Separating them means that analysis, configuration, reporting and summary functionality can be modified independently, rather than creating one large class containing unrelated operations. |
+| `LogParser` | Isolate file parsing from the rest of the application. | Parsing involves interpreting raw text, extracting fields and handling malformed input. Keeping this responsibility separate means that changes to the input format do not need to affect detection or reporting functionality. |
+| `ParseResult` | Represent the outcome of parsing using a dedicated object. | A parsing operation can produce both valid entries and errors. A dedicated result object allows both outcomes to be returned together in a structured form, rather than losing information or relying on unrelated return values. |
+| `LogEntry` | Represent each successfully parsed log event as an object. | Groups related event information into a consistent data structure. This makes log information easier to pass between components and allows detection rules to operate on meaningful fields instead of repeatedly interpreting raw strings. |
+| `DetectionEngine` | Coordinate detection rules without implementing each algorithm itself. | Keeps the orchestration of detection separate from the individual detection algorithms. This reduces coupling and allows the engine to work with multiple rule implementations through a shared interface. |
+| `DetectionRule` | Define a common interface for detection algorithms. | Establishes a consistent contract that each rule must implement. This allows polymorphism and means that the engine does not need to depend on the internal details of individual detection algorithms. |
+| `RepeatedFailureRule` | Implement repeated authentication-failure detection independently. | Keeps the conditions and logic for identifying repeated failures within one dedicated class. This makes the rule easier to understand, test and modify without affecting other detection behaviour. |
+| `SuccessfulLoginAfterRepeatedFailureRule` | Implement successful authentication following repeated failures as a separate rule. | Although it uses related authentication information, it identifies a different security pattern. Separating it prevents the two detection algorithms from becoming unnecessarily intertwined and allows their conditions to evolve independently. |
+| `DetectionConfig` | Store configurable detection thresholds separately from detection algorithms. | Keeps configuration values out of the detection logic. This makes thresholds easier to change without modifying the algorithm itself and supports different detection configurations without duplicating rule implementations. |
+| `Alert` | Represent detection results as structured objects. | Separates the information produced by detection from its eventual presentation. The same alert can be reused by terminal output and PDF reporting without duplicating or changing the detection result. |
+| `CliAlertFormatter` | Handle terminal formatting separately from alert generation. | Prevents presentation-specific code from being embedded within the detection rules or alert model. This makes terminal output easier to modify without affecting the underlying detection behaviour. |
+| `PdfAlertFormatter` | Handle PDF formatting independently from detection. | PDF generation has different presentation and file-handling requirements from terminal output. Keeping this functionality separate prevents PDF-specific implementation details from spreading throughout the application and allows the reporting format to evolve independently. |
+
+## 5. Relationships Between Components
+
+The relationships in the class diagram represent how the application is organised and how information moves between its components.
+
+**Command handling and command execution:** `CommandHandler` directs operations to individual command classes. This separates the responsibility of interpreting a user's request from carrying out the requested operation.
+
+**Parsing and structured data:** `LogParser` produces a `ParseResult`, which contains the results of parsing and the relevant `LogEntry` objects. This means subsequent components can work with structured data rather than raw input.
+
+**Detection engine and detection rules:** `DetectionEngine` uses the `DetectionRule` abstraction to execute concrete detection rules. The interface provides the common contract, while the concrete classes provide the individual implementations.
+
+**Detection rules and alerts:** Detection rules produce `Alert` objects when their conditions are satisfied. The alert model provides a common representation of the results, regardless of which rule identified the behaviour.
+
+**Alerts and formatters:** The formatting classes consume alert information and transform it into the appropriate output representation. This keeps the data model independent of the presentation layer.
+
+## 6. Maintainability, Extensibility and Trade-offs
+
+The architecture prioritises separation of concerns and the ability to extend functionality without unnecessarily modifying existing components.
+
+For example, adding another detection algorithm should primarily involve implementing the `DetectionRule` interface and making the new rule available to the detection engine. The existing rules should not need to be rewritten simply because another rule has been introduced.
+
+Similarly, adding another output format could involve creating another formatter that consumes the existing `Alert` objects. The detection algorithms would remain independent of that change.
+
+There are trade-offs to this approach. Splitting functionality across multiple classes introduces additional files, object references and interactions. For a very small application, placing more functionality into fewer classes might initially appear simpler. However, as the number of detection rules, commands and reporting options increases, a less modular design would become harder to maintain and test.
+
+The chosen structure therefore aims to balance the initial complexity of having multiple components against the longer-term benefits of having clearly defined responsibilities and reusable functionality.
+
+## 7. Scope of the Class Diagram
+
+The class diagram above focuses on the production architecture of the application. Test classes are excluded because the purpose of this diagram is to explain the structure and relationships of the application at runtime, rather than document its testing implementation.
+
+The tests are documented separately through the testing strategy and test cases. This keeps the class diagram focused on the main application design while still allowing the testing approach to be explained independently.
+
+
+

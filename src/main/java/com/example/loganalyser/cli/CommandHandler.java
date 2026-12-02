@@ -1,9 +1,12 @@
 // package declaration for the CommandHandler class, which is part of the com.example.loganalyser.cli package
 package com.example.loganalyser.cli;
+
+// import scanner to obtain user input
 import java.util.Scanner;
 
+// the command handler class is responsbile for handling the calling of all commands and their methods. This has been justified as it allows for the separation of logic between each individual command and the handling of them, ensuring that the logic for each can be debugged more effectively as they are separated and modular.
 public class CommandHandler {
-    
+
     // ANSI escape codes for colours stored . It is justified to store as a constant over a variable because these values are fixed and do not change during the execution of the program. Using constants improves code readability and maintainability, as it clearly indicates that these values are intended to be constant and should not be modified.
     private static final String CYAN = "\u001B[36m";
     private static final String GREEN = "\u001B[32m";
@@ -12,12 +15,12 @@ public class CommandHandler {
     private static final String RESET = "\u001B[0m";
 
     // Create an instance of the all necessary class to handle the analysis of log files
-    private final CommandAnalysis commandAnalysis; 
+    private final CommandAnalysis commandAnalysis;
     private final CommandAlerts commandAlerts;
     private final CommandReport commandReport;
     private final CommandConfig commandConfig;
     private final CommandSummary commandSummary;
-    
+
     // Constructor for the CommandHandler class, to initialise the necessary objects from classes. 
     public CommandHandler() {
 
@@ -25,7 +28,7 @@ public class CommandHandler {
         this.commandReport = new CommandReport(this.commandAlerts);
         this.commandConfig = new CommandConfig();
         this.commandSummary = new CommandSummary(commandAlerts);
-        this.commandAnalysis = new CommandAnalysis(commandConfig,commandSummary);
+        this.commandAnalysis = new CommandAnalysis(commandConfig, commandSummary);
     }
 
     // Constructor for the CommandHandler class, to initialise the CommandAnalysis object with a specific instance. This has been justified as it allows for dependency injection to ensure that there is minimal coupling but also to allow for easier testing of the methods. The constructor overloading is also justified as it allows for flexibility in creating an object that can be used in testing by passing a mock object of the CommandAnalysis class.
@@ -37,6 +40,7 @@ public class CommandHandler {
         this.commandSummary = new CommandSummary(commandAlerts);
 
     }
+
     // Method to run the command line interface, this will be called from the main method in the Main class (as the entry point of the application). This is justified as the main method is the entry point of the application and is responsible for initialising and starting the command line interface. By calling the run method from the main method, we ensure that the command line interface is started when the application is executed to actually gain user input and process commands. It is also a good practice to separate the command line interface logic from the main method, as it improves code organization and maintainability.
     public void runCli() {
 
@@ -60,8 +64,7 @@ public class CommandHandler {
             handleCommand(command, cliScanner);
 
         } while (command == null || !command.equals("loganalyser --exit"));
-        
-        
+
         // Close the scanner to release resources and prevent resource leaks. This is justified as it is a good practice to close resources when they are no longer needed, especially for input streams like Scanner, to free up system resources and avoid potential memory leaks.
         cliScanner.close();
 
@@ -71,6 +74,7 @@ public class CommandHandler {
     private void handleCommand(String command, Scanner cliScanner) {
         switch (command) {
 
+            // each case calls upon its own respective method which is justified as it allows for logic to be handled separately and indpendently, allowing for easier testing and debugging of each individual command. It also improves code readability and maintainability, as each command can be handled in its own method.
             // displays help (all available commands) when command is inputted
             case "loganalyser --help":
                 displayHelp();
@@ -99,7 +103,7 @@ public class CommandHandler {
             // displays the current version of the application
             case "loganalyser --version":
                 displayVersion();
-                break; 
+                break;
 
             // calls the handle alerts method to display any alerts to the user
             case "loganalyser --alerts":
@@ -111,15 +115,16 @@ public class CommandHandler {
                 commandSummary.handleSummary();
                 break;
 
-            // all other inputs are directed to the default block which prompts the user to use the help command to input a valid command
+            // all other inputs are directed to the default block which prompts the user to use the help command to input a valid command, this is justified as it ensure that invalid commands are handled correctly
             default:
                 System.out.println("Invalid command. Use the command loganalyser --help to see all commands available.");
         }
     }
 
-    // method to display a welcome banner on start
+    // method to display a welcome banner on start, this method has been segmented to seperate the logic of actually running the cli and displaying its banner for better maintainability
     private void displayWelcomeBanner() {
-    // Display a welcome banner with the application name and description, using ANSI escape codes for color formatting. This is justified as it provides a visually appealing introduction to the application, enhancing the user experience and making it clear what the application does. The use of color formatting helps to draw attention to important information and improve readability.
+
+        // Display a welcome banner with the application name and description, using ANSI escape codes for color formatting. This is justified as it provides a visually appealing introduction to the application, enhancing the user experience and making it clear what the application does. The use of color formatting helps to draw attention to important information and improve readability.
         System.out.println(CYAN);
         System.out.println("   _____  ______ _____ _    _ _____  _____ _______ __   __");
         System.out.println("  / ____||  ____/ ____| |  | |  __ \\|_   _|__   __|\\ \\ / /");
@@ -134,8 +139,8 @@ public class CommandHandler {
         System.out.println();
         System.out.println("                SSH Authentication Analysis");
         System.out.println(RESET);
-        System.out.println( GREEN + "Welcome to the Log Analyser tool! \n" + "Type loganalyser --help to see all commands available \n" + "Type loganalyser --exit to exit\n" + RESET);
-    }  
+        System.out.println(GREEN + "Welcome to the Log Analyser tool! \n" + "Type loganalyser --help to see all commands available \n" + "Type loganalyser --exit to exit\n" + RESET);
+    }
 
     // Method to display all commands that are available
     private void displayHelp() {
@@ -150,10 +155,11 @@ public class CommandHandler {
         System.out.println("loganalyser --alerts  - Display detected alerts");
         System.out.println("loganalyser --summary - Display analytics for all analysis run in current session");
     }
+
     // Method to display the current version of this tool
     private void displayVersion() {
         System.out.println();
         System.out.println("Log Analyser Version: 1.0.0");
 
-    }   
+    }
 }

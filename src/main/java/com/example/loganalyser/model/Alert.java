@@ -1,11 +1,13 @@
 package com.example.loganalyser.model;
+
 import java.time.LocalTime;
 import java.time.MonthDay;
 import java.util.Objects;
 
-// This class is used to define an alert and its attributes
+// This class is used to define an alert and its attributes, the alert class is justified as it defines the alert objects attributes and ensures all alert objects follow a consistent structure and have validated attributes, so objects cannot be instantiated without being validated first
 public class Alert {
 
+    // All attributes are stored as private and final. This is justified as it ensures that they are encapsulated within this class and cannot be modified. They cannot be accessed outside of this class directly unless through its getter ensuring, ensuring integrity 
     // Stores the type of detection rule that generated the alert to identify the category of suspicious activity.
     private final DetectionRuleType ruleType;
 
@@ -14,7 +16,7 @@ public class Alert {
 
     // Stores the associated IP address to identify the source of the suspicious activity.
     private final String sourceIp;
-    
+
     // Stores a description of the detection rule to provide context about why the alert was generated.
     private final String ruleDescription;
 
@@ -30,12 +32,14 @@ public class Alert {
     // Stores the time of the relevant login event to provide a timestamp for the alert.
     private final LocalTime time;
 
+    // Stores the event details including port, authentication protocol
     private final String eventDetails;
 
     // Constructor to initialise an alert with the relevant detection rule and login event information, ensuring each alert contains the details needed for reporting.
-    public Alert (DetectionRuleType ruleType, String ruleName, String sourceIp, String ruleDescription, int failedAttemptCount, String username, MonthDay date, LocalTime time, String eventDetails) {
+    public Alert(DetectionRuleType ruleType, String ruleName, String sourceIp, String ruleDescription, int failedAttemptCount, String username, MonthDay date, LocalTime time, String eventDetails) {
 
-        // Validates the rule type to prevent alerts from being created without an identifiable detection category.
+        // This validation is justified as it ensures objects cannot be instantiated unless all fields are populated correctly which prevents errors in processing data in other operations that use alert objects, the use of exceptions ensure that these errors can be caught during instantiation to gracefully handle errors
+        // Validates the rule type to prevent alerts from being created without an identifiable detection category. 
         if (ruleType == null) {
             throw new IllegalArgumentException("Rule type cannot be empty");
         }
@@ -81,7 +85,6 @@ public class Alert {
         this.time = time;
         this.eventDetails = eventDetails;
 
-        
     }
 
     // Overrides the equals methods so that when comparing an alert to the list of alerts, we can see if it already exists in the list to avoid duplicates
@@ -105,54 +108,53 @@ public class Alert {
         return ruleType == alert.ruleType && Objects.equals(sourceIp, alert.sourceIp) && Objects.equals(username, alert.username) && Objects.equals(date, alert.date) && Objects.equals(time, alert.time);
     }
 
-
     // Generates a hash code using the same identifying fields as equals(). This is good practice to override whenever overriding equals to ensure that duplicates or equal alert objects generate the same hashcode
     @Override
     public int hashCode() {
         return Objects.hash(ruleType, sourceIp, username, date, time);
     }
 
-    // Getter methods to retrieve sourceip
+    // Getter methods to retrieve sourceip, getters are used to ensure that the private fields remain encapsulated which means they cannot be directly modified which ensures its integrity due to accidental modification
     public String getSourceIp() {
         return sourceIp;
     }
 
-    // Getter methods to retrieve username
+    // Getter methods to retrieve username, getters are used to ensure that the private fields remain encapsulated which means they cannot be directly modified which ensures its integrity due to accidental modification
     public String getUsername() {
         return username;
     }
 
-    // Getter methods to retrieve date
+    // Getter methods to retrieve date, getters are used to ensure that the private fields remain encapsulated which means they cannot be directly modified which ensures its integrity due to accidental modification
     public MonthDay getDate() {
         return date;
     }
 
-    // Getter methods to retrieve time
+    // Getter methods to retrieve time, getters are used to ensure that the private fields remain encapsulated which means they cannot be directly modified which ensures its integrity due to accidental modification
     public LocalTime getTime() {
         return time;
     }
 
-    // Getter methods to retrieve rule type
+    // Getter methods to retrieve rule type, getters are used to ensure that the private fields remain encapsulated which means they cannot be directly modified which ensures its integrity due to accidental modification
     public DetectionRuleType getRuleType() {
         return ruleType;
     }
 
-    // Getter methods to retrieve rule name
+    // Getter methods to retrieve rule name, getters are used to ensure that the private fields remain encapsulated which means they cannot be directly modified which ensures its integrity due to accidental modification
     public String getRuleName() {
         return ruleName;
     }
-    
-    // Getter methods to retrieve rule description
+
+    // Getter methods to retrieve rule description, getters are used to ensure that the private fields remain encapsulated which means they cannot be directly modified which ensures its integrity due to accidental modification
     public String getRuleDescription() {
         return ruleDescription;
     }
 
-    // Getter method to retrieve the failed attempt count
+    // Getter method to retrieve the failed attempt count, getters are used to ensure that the private fields remain encapsulated which means they cannot be directly modified which ensures its integrity due to accidental modification
     public int getFailedAttemptCount() {
         return failedAttemptCount;
     }
 
-    // Getter to return event details for alerts
+    // Getter to return event details for alerts, getters are used to ensure that the private fields remain encapsulated which means they cannot be directly modified which ensures its integrity due to accidental modification
     public String getEventDetails() {
         return eventDetails;
     }

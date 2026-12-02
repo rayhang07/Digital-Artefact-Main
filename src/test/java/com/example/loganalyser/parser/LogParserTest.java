@@ -15,18 +15,20 @@ import org.junit.jupiter.api.Test;
 import com.example.loganalyser.model.EventType;
 import com.example.loganalyser.model.ParseResult;
 
-// Unit tests for LogParser, covering log classification, valid and malformed entries, and extraction of SSH log fields.
+// Unit tests for LogParser, covering log classification, valid and malformed entries, and extraction of SSH log fields, this class uses logs containing mock data as the parsers duty is to be able to parse from logs provided, this ensures that testing is done against real world conditions to meet requirements
 // Tests parsing behaviour using sample log files containing valid, invalid, boundary and mixed SSH log entries.
 public class LogParserTest {
 
     private LogParser logParser;
     private ParseResult parseResult;
 
+    // Provide setup for each test, this is justified as it ensures that each test is provided with necessary objects, and dependencies in a single method, avoiding duplication in each test
     @BeforeEach
     public void setUp() {
         logParser = new LogParser();
     }
 
+    // Restore test environment after each test restoring original output, this is required to ensure that the outputs of tests do not interfere with others, ensuring tests remain clean and isolated
     @AfterEach
     public void tearDown() {
         logParser = null;

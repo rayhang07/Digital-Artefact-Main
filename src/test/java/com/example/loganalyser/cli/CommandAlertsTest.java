@@ -26,7 +26,7 @@ public class CommandAlertsTest {
     private final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     private PrintStream originalOut;
 
-    // Provide setup shared setup for each test
+    // Provide setup for each test, this is justified as it ensures that each test is provided with necessary objects, and dependencies in a single method, avoiding duplication in each test
     @BeforeEach
     public void setUp() {
         System.setOut(new PrintStream(outputStream));
@@ -37,7 +37,7 @@ public class CommandAlertsTest {
         duplicateAlert = new Alert(DetectionRuleType.SUCCESSFUL_LOGIN_AFTER_FAILURES, "Successful Login After Failures", "192.168.0.60", "Detects a successful SSH login following repeated failed login attempts", 3, "root", MonthDay.of(11, 20), LocalTime.of(9, 10), eventDetails);
     }
 
-    // Restore test environment after each test restoring original output 
+    // Restore test environment after each test restoring original output, this is required to ensure that the outputs of tests do not interfere with others, ensuring tests remain clean and isolated
     @AfterEach
     public void tearDown() {
         System.setOut(originalOut);
