@@ -57,7 +57,6 @@ public class CommandAnalysisTest {
     // Unit test – Functional and output coverage: verifies that a valid unquoted log file path is accepted and analysis category counts are displayed.
     @Test
     public void testHandleAnalysisWithValidPath() {
-        // Assuming you have a valid log file at this path for testing
         Scanner scanner = new Scanner("src/test/java/com/example/loganalyser/resources/logs/sample.log\n");
         commandAnalysis.handleAnalysis(scanner, commandAlerts);
 
